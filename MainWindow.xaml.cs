@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -23,14 +22,37 @@ namespace KHALID
         public MainWindow()
         {
             InitializeComponent();
+            dgLignesBL.ItemsSource = lignesBL;
+        }
+
+        private void btnAjouter_Click(object sender, RoutedEventArgs e)
+        {
+            LigneBL ligne = new LigneBL
+            {
+                Reference = "ART00" + (lignesBL.Count + 1),
+                Designation = "Article Test",
+                Qte = 2,
+                PrixHT = 100,
+                PrixTTC = 120,
+                Remise = 10
+            };
+            lignesBL.Add(ligne);
+            dgLignesBL.Items.Refresh();
+        }
+
+        private void btnSupprimer_Click(object sender, RoutedEventArgs e)
+        {
+            if(dgLignesBL.SelectedItem is LigneBL ligne)
+            {
+                lignesBL.Remove(ligne);
+                dgLignesBL.Items.Refresh();
+            }
         }
 
         private void btnPersonnaliser_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Fenêtre de personnalisation");
+            PersonnaliserWindow win = new PersonnaliserWindow(dgLignesBL);
+            win.ShowDialog();
         }
-        
-        private void btnAjouter_Click(object sender, RoutedEventArgs e){}
-        private void btnSupprimer_Click(object sender, RoutedEventArgs e){}
     }
 }

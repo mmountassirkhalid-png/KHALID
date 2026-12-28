@@ -1,1 +1,32 @@
-
+<Window x:Class="KHALID.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion Pro Industrie" Height="750" Width="1300">
+    <Grid>
+        <DockPanel>
+            <ToolBar DockPanel.Dock="Top">
+                <Button Content="Ajouter" Click="btnAjouter_Click"/>
+                <Button Content="Supprimer" Click="btnSupprimer_Click"/>
+            </ToolBar>
+            <TabControl x:Name="mainTab">
+                <TabItem Header="Bon de Livraison">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="120"/></Grid.RowDefinitions>
+                        <ToolBar Grid.Row="0"><Button Content="Personnaliser la liste" Click="btnPersonnaliser_Click"/></ToolBar>
+                        <DataGrid x:Name="dgLignesBL" Grid.Row="1" AutoGenerateColumns="False">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Référence" Binding="{Binding Reference}" Width="100"/>
+                                <DataGridTextColumn Header="Désignation" Binding="{Binding Designation}" Width="*"/>
+                                <DataGridTextColumn Header="Quantité" Binding="{Binding Qte}" Width="80"/>
+                                <DataGridTextColumn Header="P.U. HT" Binding="{Binding PrixHT, StringFormat={}{0:F2}}" Width="80"/>
+                                <DataGridTextColumn Header="P.U. TTC" Binding="{Binding PrixTTC, StringFormat={}{0:F2}}" Width="80"/>
+                                <DataGridTextColumn Header="Remise %" Binding="{Binding Remise}" Width="70"/>
+                                <DataGridTextColumn Header="Montant TTC" Binding="{Binding MontantTTC, StringFormat={}{0:F2}}" Width="90"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </DockPanel>
+    </Grid>
+</Window>
